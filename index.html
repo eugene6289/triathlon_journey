@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的接力賽旅程 · 游泳棒 2021–2023</title>
+<meta name="description" content="小時候學過游泳，卻從沒挑戰開放水域。從第一次下水的『只要活著游完』，到追求速度愈游愈快 —— 三場接力賽，一段關於勇氣與突破的旅程。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:        #0a0b0f;
+    --bg-soft:   #12141b;
+    --card:      #161922;
+    --line:      #262a36;
+    --text:      #f4f5f7;
+    --muted:     #9aa0ad;
+    --accent:    #ff5a1f;   /* 橘紅 */
+    --accent-2:  #ffb020;   /* 暖橘 */
+    --accent-3:  #18c2ff;   /* 水藍：游泳 */
+    --maxw:      1120px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ display:block; max-width:100%; }
+  ::selection{ background:var(--accent); color:#fff; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero__bg{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,11,15,.55) 0%, rgba(10,11,15,.75) 45%, var(--bg) 100%),
+      url("april2023-triathlon-515and113/the-swimming-lake.JPG") center 40%/cover no-repeat;
+    transform:scale(1.08);
+    filter:saturate(1.05);
+  }
+  .hero__inner{ position:relative; z-index:2; width:100%; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:"Oswald", sans-serif; letter-spacing:.28em;
+    text-transform:uppercase; font-size:13px; color:var(--accent-2);
+    border:1px solid rgba(255,176,32,.35);
+    padding:7px 16px; border-radius:100px;
+    background:rgba(255,176,32,.06);
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 14px var(--accent-2); }
+  .hero h1{
+    font-family:"Anton", "Noto Sans TC", sans-serif;
+    font-weight:400;
+    font-size:clamp(48px, 11vw, 132px);
+    line-height:.92; letter-spacing:.01em;
+    margin:22px 0 0;
+    text-transform:uppercase;
+  }
+  .hero h1 .gr{
+    background:linear-gradient(92deg,var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero__zh{
+    font-size:clamp(20px,3.4vw,34px); font-weight:900;
+    margin-top:14px; letter-spacing:.04em;
+  }
+  .hero__sub{
+    margin-top:18px; max-width:560px;
+    color:var(--text); font-size:clamp(15px,1.7vw,18px);
+  }
+  .hero__years{
+    margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;
+    font-family:"Oswald",sans-serif; font-weight:700; letter-spacing:.1em;
+  }
+  .yr{
+    border:1px solid var(--line); background:rgba(22,25,34,.6);
+    backdrop-filter:blur(6px);
+    padding:10px 16px; border-radius:12px; font-size:14px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .yr b{ color:var(--accent-2); font-size:18px; }
+  .scrollhint{
+    position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+    z-index:2; color:var(--muted); font-size:12px; letter-spacing:.25em;
+    text-transform:uppercase; font-family:"Oswald",sans-serif;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scrollhint span{ width:1px; height:38px; background:linear-gradient(var(--accent),transparent); animation:drop 1.8s ease-in-out infinite; }
+  @keyframes drop{ 0%,100%{ opacity:.3; transform:scaleY(.6); transform-origin:top;} 50%{ opacity:1; transform:scaleY(1);} }
+
+  /* ---------- INTRO / WHY ---------- */
+  .intro{ padding:120px 0 40px; }
+  .intro p.lead{
+    font-size:clamp(22px,3.2vw,34px); font-weight:500; line-height:1.5;
+    max-width:860px;
+  }
+  .intro p.lead b{ color:var(--accent); }
+  .intro p.body{ color:var(--muted); margin-top:24px; max-width:680px; font-size:17px; }
+
+  /* ---------- STATS ---------- */
+  .stats{ padding:64px 0; }
+  .stats__grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .stat{
+    background:linear-gradient(180deg,var(--card),var(--bg-soft));
+    border:1px solid var(--line); border-radius:18px; padding:26px 22px;
+    position:relative; overflow:hidden;
+  }
+  .stat::after{ content:""; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle,var(--accent) 0%, transparent 70%); opacity:.12; }
+  .stat .num{ font-family:"Anton",sans-serif; font-size:clamp(40px,6vw,58px); line-height:1; color:var(--accent-2); }
+  .stat .num small{ font-size:.4em; color:var(--muted); margin-left:4px; font-family:"Oswald"; }
+  .stat .lbl{ margin-top:10px; color:var(--muted); font-size:14px; letter-spacing:.05em; }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section{ padding:70px 0; border-top:1px solid var(--line); }
+  .sec-tag{
+    font-family:"Oswald",sans-serif; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--accent); font-size:13px; font-weight:700;
+  }
+  .sec-title{
+    font-family:"Anton","Noto Sans TC",sans-serif; font-weight:400;
+    font-size:clamp(30px,5vw,52px); line-height:1.05; margin:10px 0 6px;
+  }
+
+  /* ---------- EVENT ---------- */
+  .event{ margin-bottom:14px; }
+  .event__head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:30px; }
+  .event__meta .date{ color:var(--accent-2); font-family:"Oswald"; letter-spacing:.16em; font-weight:600; font-size:14px; }
+  .event__name{ font-family:"Anton","Noto Sans TC",sans-serif; font-weight:400; font-size:clamp(30px,5.5vw,58px); line-height:1.02; margin-top:8px; }
+  .badges{ display:flex; gap:10px; flex-wrap:wrap; }
+  .badge{
+    border:1px solid var(--line); border-radius:100px; padding:8px 16px;
+    font-size:13px; color:var(--text); background:var(--bg-soft);
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .badge .dot{ width:8px; height:8px; border-radius:50%; }
+  .swim{ background:var(--accent-3); } .bike{ background:var(--accent-2); } .run{ background:var(--accent); }
+
+  .event__story{ color:var(--muted); font-size:17px; max-width:760px; margin-bottom:30px; }
+  .event__story strong{ color:var(--text); font-weight:700; }
+
+  /* ---------- GALLERY (masonry · 依原圖比例完整顯示) ---------- */
+  .gallery{ columns:3; column-gap:16px; }
+  .ph{
+    position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--line);
+    background:var(--bg-soft); cursor:zoom-in;
+    break-inside:avoid; margin:0 0 16px; display:block;
+  }
+  .ph img{ width:100%; height:auto; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .ph:hover img{ transform:scale(1.03); }
+  .ph figcaption{
+    padding:13px 16px 15px; font-size:13.5px; letter-spacing:.02em;
+    color:var(--muted); border-top:1px solid var(--line);
+    background:var(--card);
+  }
+  /* span / tall / wide 類別在瀑布流版型中不再強制比例，保留不影響 */
+  .result-shot img{ background:#fff; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    padding:110px 0 130px; text-align:center;
+    border-top:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 50% 0%, rgba(255,90,31,.14), transparent 70%);
+  }
+  .closing h2{
+    font-family:"Anton","Noto Sans TC",sans-serif; font-weight:400;
+    font-size:clamp(34px,7vw,80px); line-height:1.05;
+  }
+  .closing h2 .gr{ background:linear-gradient(92deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .closing p{ color:var(--muted); max-width:620px; margin:26px auto 0; font-size:18px; }
+  .closing p strong{ color:var(--accent-2); font-weight:900; letter-spacing:.02em; }
+  .signoff{ margin-top:40px; font-family:"Oswald"; letter-spacing:.2em; color:var(--muted); font-size:13px; text-transform:uppercase; }
+
+  footer{ padding:30px 0 50px; text-align:center; color:#5b606c; font-size:12px; letter-spacing:.1em; }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lb{ position:fixed; inset:0; background:rgba(6,7,10,.94); display:none; align-items:center; justify-content:center; z-index:100; padding:30px; cursor:zoom-out; }
+  .lb.open{ display:flex; }
+  .lb img{ max-width:94vw; max-height:90vh; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .lb__cap{ position:absolute; bottom:22px; left:0; right:0; text-align:center; color:var(--muted); font-size:14px; }
+  .lb__close{ position:absolute; top:20px; right:26px; color:#fff; font-size:34px; line-height:1; cursor:pointer; opacity:.7; }
+  .lb__close:hover{ opacity:1; }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .stats__grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery{ columns:2; }
+  }
+  @media (max-width:520px){
+    .gallery{ columns:1; }
+    .event__head{ margin-bottom:22px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__inner wrap">
+      <span class="eyebrow">Triathlon · 2021 — 2023</span>
+      <h1>TRIATHLON<br><span class="gr">JOURNEY</span></h1>
+      <div class="hero__zh">我的三鐵旅程</div>
+      <p class="hero__sub">從沒挑戰過開放水域，也沒比過任何一場賽。直到我站上鐵人接力的起點，當起全隊的第一棒——游泳棒。從「只要活著把它游完」，到追著速度愈游愈快。這是我用三場賽事，證明給自己看的旅程。</p>
+      <div class="hero__years">
+        <div class="yr"><b>2021</b> 標鐵 515 接力 · 第一次下水</div>
+        <div class="yr"><b>2022</b> 夸父跨夜接力 · 宜蘭→淡水 220K</div>
+        <div class="yr"><b>2023</b> 515 + 113 接力 · 游出速度</div>
+      </div>
+    </div>
+    <div class="scrollhint">Scroll<span></span></div>
+  </header>
+  <!-- EVENT 1 -->
+  <section class="section wrap">
+    <div class="sec-tag reveal">Chapter 01 — First Dive</div>
+    <div class="event reveal">
+      <div class="event__head">
+        <div class="event__meta">
+          <div class="date">2021 · 12 月</div>
+          <div class="event__name">標鐵 515（51.5K）接力 · 第一次游開放水域</div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="dot swim"></span>我的棒次 · 游泳 1.5K</span>
+          <span class="badge"><span class="dot bike"></span>隊友接棒 · 自行車 40K</span>
+          <span class="badge"><span class="dot run"></span>隊友接棒 · 路跑 10K</span>
+        </div>
+      </div>
+      <p class="event__story">這是我<strong>第一次挑戰開放水域</strong>。小時候雖然學過游泳，但泳池和大海完全是兩回事。最想放棄的，就是下海的那一瞬間——浪很大，根本不好呼吸。我只能反覆告訴自己三件事：<strong>呼吸、保持冷靜、平衡</strong>。心裡只有一個念頭：不管游得比別人慢，我只要活著，把它游完。最後我順利游上岸、順利把棒子交給隊友、全隊也順利完賽。那一刻我知道——我真的辦到了。</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="ph span-7 wide" data-cap="賽前的水域 · 我的第一個開放水域戰場">
+        <img src="dec2021-triathlon-515/the-swimming-lake.jpg" alt="2021 賽前游泳水域" loading="lazy" />
+        <figcaption>出發前的水域 —— 人生第一次在這裡下水</figcaption>
+      </figure>
+      <figure class="ph span-5 wide" data-cap="順利游上岸的我 · 最難的一關過了">
+        <img src="dec2021-triathlon-515/swimmingpost-me.jpg" alt="游泳上岸" loading="lazy" />
+        <figcaption>順利游上岸的瞬間，最難的關過了</figcaption>
+      </figure>
+      <figure class="ph span-7" data-cap="把棒交出去 · 全隊一起完賽">
+        <img src="dec2021-triathlon-515/finisher-with-team.jpg" alt="完賽團隊合照" loading="lazy" />
+        <figcaption>交棒、接棒，最後全隊一起完賽</figcaption>
+      </figure>
+      <figure class="ph span-5 tall" data-cap="人生第一面完賽獎牌">
+        <img src="dec2021-triathlon-515/medal.jpg" alt="完賽獎牌" loading="lazy" />
+        <figcaption>人生第一面，沉甸甸的</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EVENT 2 -->
+  <section class="section wrap">
+    <div class="sec-tag reveal">Chapter 02 — Chasing The Sun</div>
+    <div class="event reveal">
+      <div class="event__head">
+        <div class="event__meta">
+          <div class="date">2022 · 06 月</div>
+          <div class="event__name">夸父跨夜接力 · 宜蘭蘇澳 → 淡水</div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="dot run"></span>跨夜接力馬拉松</span>
+          <span class="badge"><span class="dot run"></span>10 人 · 全程約 220K</span>
+          <span class="badge"><span class="dot run"></span>我的棒次 · 約 21K</span>
+        </div>
+      </div>
+      <p class="event__story">這一場，我換上跑鞋。「夸父追日」是一場<strong>跨夜接力馬拉松</strong>——10 個人從宜蘭蘇澳一路接力跑到新北淡水，總長約 220 公里，每人扛下約 21 公里，<strong>從黑夜跑到天亮、再從白天跑到正午</strong>。比賽前一晚我緊張到睡不著，下班回家翻來覆去，最後只在出發的車上補了一小時。早上、下午、再撐到半夜，整個人累到不行——還好有隊友輪流開車、彼此撐著，我們才把這 220 公里一棒一棒跑完。</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="ph span-8 wide" data-cap="10 人團隊 · 一起跑過 220 公里的夜與日">
+        <img src="june2022-kuafu-chasing-the-sun/photo-with-team.JPG" alt="夸父跨夜接力團隊合照" loading="lazy" />
+        <figcaption>10 人團隊，一起跑過 220 公里的夜與日</figcaption>
+      </figure>
+      <figure class="ph span-4 tall" data-cap="夸父跨夜接力完賽獎牌">
+        <img src="june2022-kuafu-chasing-the-sun/medal.JPG" alt="夸父跨夜接力獎牌" loading="lazy" />
+        <figcaption>跨夜跑完的證明</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EVENT 3 -->
+  <section class="section wrap">
+    <div class="sec-tag reveal">Chapter 03 — Faster</div>
+    <div class="event reveal">
+      <div class="event__head">
+        <div class="event__meta">
+          <div class="date">2023 · 04 月</div>
+          <div class="event__name">515 + 113 接力 · 這次，游得更快</div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="dot swim"></span>標鐵 515（51.5K）· 游泳棒 1.5K</span>
+          <span class="badge"><span class="dot swim"></span>半超鐵 113（113K）· 游泳棒 1.9K</span>
+          <span class="badge"><span class="dot run"></span>游泳速度 ×1.5</span>
+        </div>
+      </div>
+      <p class="event__story">兩年後，我在同一場賽事擔任了兩支隊伍的游泳棒——標鐵 515 游 1.5K、半超鐵 113 游 1.9K。這一次，我不再只是「把它游完」。因為已經有過開放水域的經驗，這次我追求的是<strong>速度</strong>。結果，我的游泳速度比 2021 年那時快了整整 <strong>1.5 倍</strong>。一樣的水、一樣的浪，但站上岸的我已經完全不同。兩支隊伍都順利完賽，那份開心和兩年前一樣——只是這次我清楚地知道，我變強了。</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="ph span-5 tall" data-cap="完賽後的我 · 比兩年前更快、更穩">
+        <img src="april2023-triathlon-515and113/finisher-me.JPG" alt="2023 完賽個人照" loading="lazy" />
+        <figcaption>完成游泳棒的我 —— 比兩年前更快、更穩</figcaption>
+      </figure>
+      <figure class="ph span-7 wide" data-cap="賽道上的水域 · 我的主戰場">
+        <img src="april2023-triathlon-515and113/the-swimming-lake.JPG" alt="2023 游泳水域" loading="lazy" />
+        <figcaption>再次站上水域，這次我為速度而來</figcaption>
+      </figure>
+      <figure class="ph span-6" data-cap="515 隊伍合照">
+        <img src="april2023-triathlon-515and113/team-515.JPG" alt="515 團隊合照" loading="lazy" />
+        <figcaption>515 一起完賽的隊友</figcaption>
+      </figure>
+      <figure class="ph span-6" data-cap="113 隊伍合照">
+        <img src="april2023-triathlon-515and113/team-113.JPG" alt="113 團隊合照" loading="lazy" />
+        <figcaption>113 戰友 —— 一起扛過最遠的距離</figcaption>
+      </figure>
+      <figure class="ph span-4 tall" data-cap="113 半超鐵完賽獎牌">
+        <img src="april2023-triathlon-515and113/medal-113.JPG" alt="113 獎牌" loading="lazy" />
+        <figcaption>113 的重量，是突破的勳章</figcaption>
+      </figure>
+      <figure class="ph span-4 result-shot" data-cap="515 完賽成績">
+        <img src="april2023-triathlon-515and113/result-515.PNG" alt="515 成績" loading="lazy" />
+        <figcaption>515 成績紀錄</figcaption>
+      </figure>
+      <figure class="ph span-4 result-shot" data-cap="113 完賽成績">
+        <img src="april2023-triathlon-515and113/result-113.PNG" alt="113 成績" loading="lazy" />
+        <figcaption>113 成績紀錄</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <h2 class="reveal">覺得有機會做到<br><span class="gr">就去試</span></h2>
+      <p class="reveal"><strong>Just do it.</strong> </p>
+    </div>
+  </section>
+
+  <footer>© 2021–2023 我的接力賽旅程 · 獻給每一個願意站上起點的自己</footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lightbox">
+    <div class="lb__close">&times;</div>
+    <img src="" alt="放大檢視" id="lbImg" />
+    <div class="lb__cap" id="lbCap"></div>
+  </div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.12 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Subtle hero parallax
+  const heroBg = document.querySelector('.hero__bg');
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    if(y < window.innerHeight) heroBg.style.transform = `scale(1.08) translateY(${y*0.18}px)`;
+  }, { passive:true });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('.ph').forEach(fig=>{
+    fig.addEventListener('click', ()=>{
+      const img = fig.querySelector('img');
+      lbImg.src = img.src;
+      lbCap.textContent = fig.getAttribute('data-cap') || '';
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.src=''; }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLb(); });
+</script>
+</body>
+</html>
